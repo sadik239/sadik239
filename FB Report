@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('file:///usr/share/fonts/truetype/noto/NotoSansBengali-Regular.ttf');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans Bengali', 'NotoSansBengali', sans-serif;
+  font-size: 11pt;
+  color: #1a1a1a;
+  line-height: 1.7;
+  background: white;
+}
+
+@page {
+  size: A4;
+  margin: 18mm 18mm 22mm 18mm;
+  @bottom-center {
+    content: "পৃষ্ঠা " counter(page) " | Maulana Muzaffar Al Qadri — Facebook বিজনেস প্ল্যান";
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 8pt;
+    color: #888;
+  }
+}
+
+/* COVER */
+.cover {
+  background: #534AB7;
+  border-radius: 10px;
+  padding: 30px 28px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.cover h1 { font-size: 22pt; color: white; font-weight: 700; margin-bottom: 8px; }
+.cover p  { font-size: 12pt; color: #CECBF6; margin-bottom: 4px; }
+.cover .sub { font-size: 10pt; color: #AFA9EC; margin-top: 6px; }
+
+/* STATS ROW */
+.stats { display: flex; gap: 10px; margin-bottom: 18px; }
+.stat-card {
+  flex: 1;
+  background: #EEEDFE;
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.stat-card.teal { background: #E1F5EE; }
+.stat-card.amber { background: #FAEEDA; }
+.stat-card.coral { background: #FAECE7; }
+.stat-val { font-size: 20pt; font-weight: 700; color: #534AB7; }
+.stat-card.teal .stat-val { color: #0F6E56; }
+.stat-card.amber .stat-val { color: #854F0B; }
+.stat-card.coral .stat-val { color: #993C1D; }
+.stat-lbl { font-size: 8pt; color: #5F5E5A; margin-top: 3px; }
+
+/* SECTION */
+.section-rule { border: none; border-top: 2.5px solid #534AB7; margin: 20px 0 10px; }
+.section-rule.teal { border-color: #0F6E56; }
+.section-rule.amber { border-color: #854F0B; }
+.section-rule.coral { border-color: #993C1D; }
+.section-rule.blue  { border-color: #185FA5; }
+.section-rule.red   { border-color: #A32D2D; }
+
+h2 { font-size: 14pt; font-weight: 700; color: #534AB7; margin-bottom: 8px; }
+h2.teal  { color: #0F6E56; }
+h2.amber { color: #854F0B; }
+h2.coral { color: #993C1D; }
+h2.blue  { color: #185FA5; }
+h2.red   { color: #A32D2D; }
+
+h3 { font-size: 11pt; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+
+/* STEP CARDS */
+.step-card {
+  display: flex;
+  gap: 12px;
+  background: white;
+  border: 0.5px solid #D3D1C7;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  align-items: flex-start;
+}
+.step-num {
+  background: #EEEDFE;
+  color: #534AB7;
+  font-weight: 700;
+  font-size: 9pt;
+  padding: 5px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.step-body h3 { margin-bottom: 2px; }
+.step-body p { font-size: 9.5pt; color: #5F5E5A; }
+
+/* COLORED BOXES */
+.box {
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+.box-purple { background: #EEEDFE; }
+.box-teal   { background: #E1F5EE; }
+.box-amber  { background: #FAEEDA; }
+.box-coral  { background: #FAECE7; }
+.box-blue   { background: #E6F1FB; }
+.box-dark   { background: #534AB7; }
+
+.box-purple h3 { color: #534AB7; }
+.box-teal   h3 { color: #0F6E56; }
+.box-amber  h3 { color: #854F0B; }
+.box-coral  h3 { color: #993C1D; }
+.box-blue   h3 { color: #185FA5; }
+.box-dark   h3 { color: white; }
+.box-dark   p  { color: white; }
+
+.box p { font-size: 9.5pt; color: #1a1a1a; }
+
+/* TABLES */
+table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 9.5pt; }
+th {
+  background: #534AB7;
+  color: white;
+  font-weight: 700;
+  padding: 8px 10px;
+  text-align: center;
+}
+th.teal  { background: #0F6E56; }
+th.amber { background: #854F0B; }
+th.coral { background: #993C1D; }
+th.blue  { background: #185FA5; }
+th.red   { background: #A32D2D; }
+td {
+  padding: 7px 10px;
+  border: 0.5px solid #D3D1C7;
+  vertical-align: middle;
+}
+tr:nth-child(even) td { background: #EEEDFE; }
+.teal-stripe tr:nth-child(even) td { background: #E1F5EE; }
+.amber-stripe tr:nth-child(even) td { background: #FAEEDA; }
+.coral-stripe tr:nth-child(even) td { background: #FAECE7; }
+.blue-stripe tr:nth-child(even) td { background: #E6F1FB; }
+.red-stripe tr:nth-child(even) td { background: #FCEBEB; }
+td.label-col { font-weight: 700; color: #534AB7; }
+td.label-col.teal  { color: #0F6E56; }
+td.label-col.amber { color: #854F0B; }
+td.label-col.coral { color: #993C1D; }
+td.label-col.blue  { color: #185FA5; }
+td.label-col.red   { color: #A32D2D; }
+td.center { text-align: center; }
+
+/* BUDGET GRID */
+.budget-grid { display: flex; gap: 10px; margin-bottom: 12px; }
+.budget-card {
+  flex: 1;
+  border-radius: 8px;
+  padding: 14px;
+}
+.budget-card.purple { background: #EEEDFE; }
+.budget-card.teal   { background: #E1F5EE; }
+.budget-card h3 { font-size: 10.5pt; margin-bottom: 6px; }
+.budget-card.purple h3 { color: #534AB7; }
+.budget-card.teal   h3 { color: #0F6E56; }
+.budget-amount { font-size: 20pt; font-weight: 700; text-align: center; margin: 8px 0; }
+.budget-card.purple .budget-amount { color: #534AB7; }
+.budget-card.teal   .budget-amount { color: #0F6E56; }
+.budget-sub { font-size: 8.5pt; color: #5F5E5A; text-align: center; }
+.budget-note { font-size: 9pt; color: #1a1a1a; margin-top: 8px; }
+
+/* AUDIT SCORE */
+.audit-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #534AB7;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.audit-avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: #CECBF6;
+  color: #3C3489;
+  font-size: 18pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.audit-meta { flex: 1; }
+.audit-meta h1 { font-size: 14pt; color: white; font-weight: 700; margin-bottom: 3px; }
+.audit-meta p  { font-size: 9pt;  color: #AFA9EC; }
+.score-circle {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  border: 5px solid #1D9E75;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.1);
+}
+.score-num { font-size: 18pt; font-weight: 700; color: white; line-height: 1; }
+.score-sub { font-size: 7pt; color: #AFA9EC; }
+
+/* AUDIT ITEMS */
+.audit-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 0.5px solid #D3D1C7;
+  align-items: flex-start;
+}
+.audit-item:last-child { border-bottom: none; }
+.audit-icon {
+  width: 32px; height: 32px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13pt;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.icon-pass { background: #EAF3DE; color: #3B6D11; }
+.icon-warn { background: #FAEEDA; color: #854F0B; }
+.icon-fail { background: #FCEBEB; color: #A32D2D; }
+.audit-info { flex: 1; }
+.audit-info h3 { font-size: 10.5pt; }
+.audit-info p  { font-size: 9pt; color: #5F5E5A; }
+.audit-verdict { font-size: 9pt; font-weight: 700; white-space: nowrap; }
+.verdict-pass { color: #3B6D11; }
+.verdict-warn { color: #854F0B; }
+.verdict-fail { color: #A32D2D; }
+
+/* SCORE BARS */
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+.bar-lbl { font-size: 9.5pt; color: #5F5E5A; width: 45%; }
+.bar-track { flex: 1; height: 9px; background: #F1EFE8; border-radius: 99px; }
+.bar-fill { height: 9px; border-radius: 99px; }
+.bar-val { font-size: 9.5pt; font-weight: 700; color: #1a1a1a; width: 30px; text-align: right; }
+
+/* PAGE BREAK */
+.page-break { page-break-before: always; }
+
+/* CHECKLIST */
+.check-item { display: flex; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid #D3D1C7; align-items: center; }
+.check-item:last-child { border-bottom: none; }
+.check-box { width: 14px; height: 14px; border: 1.5px solid #534AB7; border-radius: 3px; flex-shrink: 0; }
+.check-text { font-size: 9.5pt; flex: 1; }
+.check-time { font-size: 8.5pt; color: #534AB7; font-weight: 700; white-space: nowrap; }
+
+/* SUMMARY BOX */
+.summary-final {
+  background: #534AB7;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 18px;
+}
+.summary-final h3 { color: white; font-size: 12pt; margin-bottom: 8px; }
+.summary-final p  { color: white; font-size: 10pt; line-height: 1.9; }
+
+.footnote { font-size: 8pt; color: #888; text-align: center; margin-top: 14px; }
+
+/* PHASE BOXES */
+.phase-box { border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
+.phase-box h3 { font-size: 11pt; margin-bottom: 6px; }
+.phase-box ul { margin-left: 16px; }
+.phase-box ul li { font-size: 9.5pt; color: #1a1a1a; margin-bottom: 3px; }
+
+.two-col { display: flex; gap: 10px; }
+.two-col > * { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- COVER -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="cover">
+  <h1>Maulana Muzaffar Al Qadri</h1>
+  <p>Facebook সম্পূর্ণ বিজনেস প্ল্যান ২০২৫–২০২৬</p>
+  <p class="sub">Audit Report  •  Growth Plan  •  Ads Plan  •  Sales Plan  •  New Page Strategy</p>
+</div>
+
+<div class="stats">
+  <div class="stat-card">
+    <div class="stat-val">৬০/১০০</div>
+    <div class="stat-lbl">অডিট স্কোর</div>
+  </div>
+  <div class="stat-card teal">
+    <div class="stat-val">৳১,২৫০</div>
+    <div class="stat-lbl">৫ দিনের বিজ্ঞাপন বাজেট</div>
+  </div>
+  <div class="stat-card amber">
+    <div class="stat-val">৭টি</div>
+    <div class="stat-lbl">সাপ্তাহিক পোস্ট</div>
+  </div>
+  <div class="stat-card coral">
+    <div class="stat-val">৫০০+</div>
+    <div class="stat-lbl">প্রত্যাশিত নতুন ফলোয়ার</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- AUDIT REPORT -->
+<!-- ═══════════════════════════════════════════ -->
+<hr class="section-rule red">
+<h2 class="red">১. পেজ অডিট রিপোর্ট (Page Audit Report)</h2>
+
+<div class="audit-header">
+  <div class="audit-avatar">MQ</div>
+  <div class="audit-meta">
+    <h1>Maulana Muzaffar Al Qadri</h1>
+    <p>facebook.com/MaulanaMuzaffarAlQadri &nbsp;·&nbsp; ইসলামিক স্কলার / পাবলিক ফিগার পেজ</p>
+    <p>মে ২০২৬ · পাবলিকলি দৃশ্যমান তথ্যের ভিত্তিতে অডিট</p>
+  </div>
+  <div class="score-circle">
+    <div class="score-num">৬০</div>
+    <div class="score-sub">/ ১০০</div>
+  </div>
+</div>
+
+<h3 style="margin-bottom:10px;">ক্যাটাগরি স্কোর</h3>
+<div class="bar-row"><span class="bar-lbl">প্রোফাইল সম্পূর্ণতা</span><div class="bar-track"><div class="bar-fill" style="width:65%;background:#1D9E75;"></div></div><span class="bar-val">৬৫</span></div>
+<div class="bar-row"><span class="bar-lbl">কন্টেন্টের মান</span><div class="bar-track"><div class="bar-fill" style="width:70%;background:#1D9E75;"></div></div><span class="bar-val">৭০</span></div>
+<div class="bar-row"><span class="bar-lbl">পোস্টিং নিয়মিততা</span><div class="bar-track"><div class="bar-fill" style="width:40%;background:#EF9F27;"></div></div><span class="bar-val">৪০</span></div>
+<div class="bar-row"><span class="bar-lbl">এনগেজমেন্ট কৌশল</span><div class="bar-track"><div class="bar-fill" style="width:50%;background:#EF9F27;"></div></div><span class="bar-val">৫০</span></div>
+<div class="bar-row"><span class="bar-lbl">দর্শকদের সাথে যোগাযোগ</span><div class="bar-track"><div class="bar-fill" style="width:45%;background:#EF9F27;"></div></div><span class="bar-val">৪৫</span></div>
+<div class="bar-row"><span class="bar-lbl">ক্রস-প্ল্যাটফর্ম লিঙ্কিং</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#E24B4A;"></div></div><span class="bar-val">৩০</span></div>
+<div class="bar-row"><span class="bar-lbl">কল-টু-অ্যাকশন স্পষ্টতা</span><div class="bar-track"><div class="bar-fill" style="width:35%;background:#E24B4A;"></div></div><span class="bar-val">৩৫</span></div>
+
+<br>
+<h3 style="margin-bottom:8px;">বিস্তারিত অডিট ফলাফল</h3>
+
+<div class="audit-item">
+  <div class="audit-icon icon-pass">✓</div>
+  <div class="audit-info">
+    <h3>ভিডিও কন্টেন্টের উপস্থিতি</h3>
+    <p>পেজটি ভিডিও বয়ান ও ধর্মীয় আলোচনা ব্যবহার করে — ধর্মীয় স্কলারদের পেজের জন্য এটি সবচেয়ে কার্যকর ফরম্যাট। দর্শকদের পছন্দের সাথে সামঞ্জস্যপূর্ণ।</p>
+  </div>
+  <div class="audit-verdict verdict-pass">✓ ভালো</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-pass">✓</div>
+  <div class="audit-info">
+    <h3>বিষয়বস্তুর স্পষ্টতা</h3>
+    <p>পেজটি স্পষ্টভাবে ইসলামিক স্কলার/ধর্মীয় ব্যক্তিত্বের পেজ হিসেবে পরিচিত। বিষয়বস্তু সামঞ্জস্যপূর্ণ, যা Facebook অ্যালগরিদমকে পেজ শ্রেণিবদ্ধ করতে সাহায্য করে।</p>
+  </div>
+  <div class="audit-verdict verdict-pass">✓ ভালো</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-warn">!</div>
+  <div class="audit-info">
+    <h3>পোস্টিংয়ের নিয়মিততা</h3>
+    <p>ধর্মীয় পেজগুলো শুক্রবার (জুমআ), রমজান ও ইসলামিক উৎসবে নিয়মিত পোস্ট দিলে অনেক বেশি রিচ পায়। অনিয়মিত পোস্টিং অর্গানিক রিচ উল্লেখযোগ্যভাবে কমিয়ে দেয়।</p>
+  </div>
+  <div class="audit-verdict verdict-warn">! মাঝারি</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-warn">!</div>
+  <div class="audit-info">
+    <h3>দর্শকদের সাথে এনগেজমেন্ট</h3>
+    <p>কমেন্টের উত্তর, পিন করা পোস্ট বা কমিউনিটি-বিল্ডিং পোস্ট (পোল, প্রশ্নোত্তর) এর কোনো স্পষ্ট প্রমাণ নেই। এনগেজমেন্ট রেট সম্ভবত ২%-এর নিচে।</p>
+  </div>
+  <div class="audit-verdict verdict-warn">! মাঝারি</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-warn">!</div>
+  <div class="audit-info">
+    <h3>ভাষার সহজলভ্যতা</h3>
+    <p>কন্টেন্ট মূলত উর্দুতে, যা প্রবাসী দর্শকদের মধ্যে সীমাবদ্ধ। ইংরেজি বা বাংলা সাবটাইটেল যোগ করলে তরুণ দক্ষিণ এশিয়ান-পশ্চিমা দর্শকদের কাছে পৌঁছানো যাবে।</p>
+  </div>
+  <div class="audit-verdict verdict-warn">! মাঝারি</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-fail">✗</div>
+  <div class="audit-info">
+    <h3>ক্রস-প্ল্যাটফর্ম লিঙ্কিং</h3>
+    <p>About সেকশনে YouTube, WhatsApp Channel বা ওয়েবসাইটের কোনো লিঙ্ক নেই। এটি একটি বড় সুযোগ নষ্ট — ধর্মীয় দর্শকরা একাধিক প্ল্যাটফর্মে ফলো করেন।</p>
+  </div>
+  <div class="audit-verdict verdict-fail">✗ দুর্বল</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-fail">✗</div>
+  <div class="audit-info">
+    <h3>কল-টু-অ্যাকশন কৌশল</h3>
+    <p>পোস্টগুলোতে কোনো নিয়মিত CTA নেই — "এই বয়ান শেয়ার করুন", "ফলো করুন" বা "সাবস্ক্রাইব করুন" এর মতো নির্দেশনা নেই। CTA ছাড়া ভাইরাল হওয়ার সম্ভাবনা অনেক কম।</p>
+  </div>
+  <div class="audit-verdict verdict-fail">✗ দুর্বল</div>
+</div>
+
+<div class="audit-item">
+  <div class="audit-icon icon-fail">✗</div>
+  <div class="audit-info">
+    <h3>ভিজ্যুয়াল ব্র্যান্ডিং সামঞ্জস্য</h3>
+    <p>ভিডিও কন্টেন্টে কোনো নির্দিষ্ট থাম্বনেইল স্টাইল, রঙের প্যালেট বা লোগো ওয়াটারমার্ক নেই। ব্র্যান্ডেড থাম্বনেইল ক্লিক-থ্রু রেট অনেক বাড়িয়ে দেয়।</p>
+  </div>
+  <div class="audit-verdict verdict-fail">✗ দুর্বল</div>
+</div>
+
+<br>
+<h3 style="margin-bottom:8px;">অডিটের সুপারিশ</h3>
+<table class="red-stripe">
+  <tr>
+    <th class="red" style="width:15%">অগ্রাধিকার</th>
+    <th class="red" style="width:30%">কাজ</th>
+    <th class="red">বিস্তারিত</th>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#FCEBEB;color:#A32D2D;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">জরুরি</span></td>
+    <td>নিয়মিত পোস্টিং ক্যালেন্ডার তৈরি</td>
+    <td style="font-size:9pt;">সপ্তাহে ৩–৪টি পোস্ট দিন। শুক্রবার, ইসলামিক মাস ও উৎসবে বিশেষ পোস্ট দিন।</td>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#FCEBEB;color:#A32D2D;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">জরুরি</span></td>
+    <td>ব্র্যান্ডেড থাম্বনেইল বানান</td>
+    <td style="font-size:9pt;">Canva-তে একটি টেমপ্লেট তৈরি করুন। প্রতিটি ভিডিওতে একই স্টাইলে নাম ও লোগো রাখুন।</td>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#FCEBEB;color:#A32D2D;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">জরুরি</span></td>
+    <td>About সেকশনে সব লিঙ্ক যোগ করুন</td>
+    <td style="font-size:9pt;">YouTube, WhatsApp ও ওয়েবসাইটের লিঙ্ক অবশ্যই About-এ রাখুন।</td>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#FAEEDA;color:#854F0B;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">মাঝারি</span></td>
+    <td>ভিডিওতে বাংলা/ইংরেজি ক্যাপশন যোগ</td>
+    <td style="font-size:9pt;">Facebook বা YouTube-এর অটো-ক্যাপশন ব্যবহার করুন। তরুণ প্রজন্মের কাছে পৌঁছাবেন।</td>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#FAEEDA;color:#854F0B;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">মাঝারি</span></td>
+    <td>প্রতিটি পোস্টে CTA রাখুন</td>
+    <td style="font-size:9pt;">"শেয়ার করুন", "ফলো করুন", "আমিন লিখুন" — এই সহজ CTA অ্যালগরিদমিক বিতরণ বাড়ায়।</td>
+  </tr>
+  <tr>
+    <td class="center"><span style="background:#EAF3DE;color:#3B6D11;padding:2px 8px;border-radius:20px;font-size:8.5pt;font-weight:700;">কম জরুরি</span></td>
+    <td>মাসিক Facebook Live করুন</td>
+    <td style="font-size:9pt;">Facebook Live ভিডিও ফিডে অগ্রাধিকার পায়। মাসিক Live Q&A রিচ ও বিশ্বস্ততা বাড়ায়।</td>
+  </tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE BREAK — GROWTH PLAN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<hr class="section-rule">
+<h2>২. গ্রোথ প্ল্যান (Growth Plan)</h2>
+
+<div class="step-card">
+  <div class="step-num">ধাপ ১</div>
+  <div class="step-body">
+    <h3>পেজ প্রোফাইল সম্পূর্ণ করুন</h3>
+    <p>About সেকশনে পূর্ণ বিবরণ লিখুন (বাংলা ও ইংরেজিতে)। YouTube, WhatsApp Channel ও ওয়েবসাইট লিঙ্ক যোগ করুন। প্রোফাইল ও কভার ফটো ব্র্যান্ডেড রাখুন।</p>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">ধাপ ২</div>
+  <div class="step-body">
+    <h3>ব্র্যান্ডেড থাম্বনেইল তৈরি করুন</h3>
+    <p>Canva ব্যবহার করে একটি টেমপ্লেট বানান। প্রতিটি ভিডিওতে একই স্টাইলে নাম, বিষয় ও লোগো রাখুন। এটি ফিডে চেনা যায় ও ক্লিক বাড়ায়।</p>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">ধাপ ৩</div>
+  <div class="step-body">
+    <h3>কন্টেন্ট ক্যালেন্ডার মেনে চলুন</h3>
+    <p>প্রতি সপ্তাহে নির্দিষ্ট দিনে নির্দিষ্ট ধরনের পোস্ট দিন। শুক্রবারে জুমার বয়ান, সোমবারে হাদিস, বৃহস্পতিবারে লাইভ — এই রুটিন বজায় রাখুন।</p>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">ধাপ ৪</div>
+  <div class="step-body">
+    <h3>ক্রস-প্ল্যাটফর্ম লিঙ্কিং করুন</h3>
+    <p>Facebook থেকে YouTube ও WhatsApp Channel-এ ট্র্যাফিক পাঠান। প্রতিটি পোস্টে অন্য প্ল্যাটফর্মে ফলো করার আমন্ত্রণ জানান।</p>
+  </div>
+</div>
+
+<div class="step-card">
+  <div class="step-num">ধাপ ৫</div>
+  <div class="step-body">
+    <h3>কমেন্টে প্রতিদিন রিপ্লাই দিন</h3>
+    <p>প্রতিটি পোস্টে কমেন্টের জবাব দিন। "আমিন" লিখতে বলুন, প্রশ্ন করুন — এতে Facebook অ্যালগরিদম পোস্ট বেশি মানুষকে দেখায়।</p>
+  </div>
+</div>
+
+<div class="box box-teal" style="margin-top:8px;">
+  <h3>অর্গানিক গ্রোথের ৩টি সোনালী নিয়ম</h3>
+  <p style="margin-top:5px;">১. প্রতিটি পোস্টে CTA রাখুন: "শেয়ার করুন", "ফলো করুন", "আমিন লিখুন"<br>
+  ২. ইসলামিক তারিখ ও উৎসবে বিশেষ পোস্ট দিন (ঈদ, শবে বরাত, রমজান)<br>
+  ৩. Facebook Live সপ্তাহে একবার — Live নোটিফিকেশন সব ফলোয়ারকে জানায়</p>
+</div>
+
+<!-- CONTENT PLAN TABLE -->
+<br>
+<hr class="section-rule teal">
+<h2 class="teal">৩. সাপ্তাহিক কন্টেন্ট প্ল্যান</h2>
+
+<table class="teal-stripe">
+  <tr>
+    <th class="teal" style="width:18%">দিন</th>
+    <th class="teal" style="width:22%">পোস্টের ধরন</th>
+    <th class="teal" style="width:35%">বিষয়বস্তু</th>
+    <th class="teal">কল-টু-অ্যাকশন</th>
+  </tr>
+  <tr>
+    <td class="center label-col teal">শনিবার</td>
+    <td>ভিডিও ক্লিপ (২–৩ মিনিট)</td>
+    <td>বড় বয়ান থেকে সেরা অংশ কেটে শর্ট ভিডিও</td>
+    <td>"পূর্ণ বয়ান দেখতে Follow করুন"</td>
+  </tr>
+  <tr>
+    <td class="center label-col teal">রোববার</td>
+    <td>হাদিস গ্রাফিক (ইমেজ পোস্ট)</td>
+    <td>কোরআনের আয়াত বা হাদিস সুন্দর ডিজাইনে</td>
+    <td>"প্রিয়জনকে শেয়ার করুন"</td>
+  </tr>
+  <tr>
+    <td class="center label-col teal">সোমবার</td>
+    <td>প্রশ্নোত্তর পোস্ট (Text/Reel)</td>
+    <td>ইসলামী মাসয়ালার জবাব, "অনেকে জিজ্ঞেস করেন..." দিয়ে শুরু</td>
+    <td>"কমেন্টে প্রশ্ন লিখুন"</td>
+  </tr>
+  <tr>
+    <td class="center label-col teal">বুধবার</td>
+    <td>রিলস (৩০–৬০ সেকেন্ড)</td>
+    <td>দ্রুত নসিহত বা অনুপ্রেরণামূলক বক্তব্য</td>
+    <td>"শেয়ার করুন সওয়াব পান"</td>
+  </tr>
+  <tr>
+    <td class="center label-col teal">বৃহস্পতিবার</td>
+    <td>Facebook Live (২০–৩০ মিনিট)</td>
+    <td>সরাসরি দর্শকদের সাথে দর্স বা প্রশ্নোত্তর</td>
+    <td>"নোটিফিকেশন চালু রাখুন"</td>
+  </tr>
+  <tr>
+    <td class="center" style="background:#FAECE7;font-weight:700;color:#993C1D;">শুক্রবার ★</td>
+    <td style="background:#FAECE7;font-weight:700;">জুমার বিশেষ ভিডিও — Boost করুন</td>
+    <td style="background:#FAECE7;">জুমার খুতবা বা বিশেষ বয়ান</td>
+    <td style="background:#FAECE7;">"জুমার মোবারক — শেয়ার করুন"</td>
+  </tr>
+  <tr>
+    <td class="center label-col teal">প্রতিদিন</td>
+    <td>Facebook Story</td>
+    <td>নামাজের সময়, দোয়া, ইভেন্ট রিমাইন্ডার</td>
+    <td>"Follow করুন দৈনিক পেতে"</td>
+  </tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE BREAK — ADS PLAN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<hr class="section-rule amber">
+<h2 class="amber">৪. বিজ্ঞাপন পরিকল্পনা (Ads Plan)</h2>
+<p style="margin-bottom:10px;">দৈনিক বাজেট ৳২৫০ — ৫ দিনে মোট ৳১,২৫০</p>
+
+<div class="budget-grid">
+  <div class="budget-card purple">
+    <h3>ক্যাম্পেইন ১: Page Likes</h3>
+    <p style="font-size:9pt;color:#5F5E5A;">উদ্দেশ্য: নতুন ফলোয়ার বাড়ানো</p>
+    <div class="budget-amount">৳১৫০/দিন</div>
+    <div class="budget-sub">৫ দিনে ৳৭৫০</div>
+    <p class="budget-note">প্রত্যাশিত ফলাফল: দৈনিক ৫০–১৫০ জন নতুন ফলোয়ার। ভালো কন্টেন্ট থাকলে আরও বেশি।</p>
+  </div>
+  <div class="budget-card teal">
+    <h3>ক্যাম্পেইন ২: Video Views</h3>
+    <p style="font-size:9pt;color:#5F5E5A;">উদ্দেশ্য: ভিডিও ভাইরাল করা</p>
+    <div class="budget-amount">৳১০০/দিন</div>
+    <div class="budget-sub">৫ দিনে ৳৫০০</div>
+    <p class="budget-note">প্রত্যাশিত ফলাফল: ভিডিও বেশি মানুষ দেখলে অর্গানিক শেয়ার বাড়ে। নতুন দর্শক ফলোয়ার হওয়ার সম্ভাবনা বেশি।</p>
+  </div>
+</div>
+
+<h3 style="margin-bottom:8px;">টার্গেটেড অডিয়েন্স সেটিং</h3>
+<table class="amber-stripe">
+  <tr><th class="amber" style="width:25%">সেটিং</th><th class="amber">বিস্তারিত</th></tr>
+  <tr><td class="label-col amber">লোকেশন</td><td>বাংলাদেশ, ভারত (পশ্চিমবঙ্গ), UK প্রবাসী বাংলাদেশি, সৌদি আরব প্রবাসী</td></tr>
+  <tr><td class="label-col amber">ইন্টারেস্ট</td><td>Islam, Quran, Islamic lectures, Sunni Islam, Barelvi, Religious content, Naat</td></tr>
+  <tr><td class="label-col amber">বয়স ও লিঙ্গ</td><td>বয়স ১৮–৫৫+, পুরুষ ও মহিলা উভয়</td></tr>
+  <tr><td class="label-col amber">Lookalike</td><td>বিদ্যমান ফলোয়ারদের মতো অডিয়েন্স, পেজ ভিজিটরদের মতো অডিয়েন্স</td></tr>
+  <tr><td class="label-col amber">ভাষা</td><td>Bengali, Urdu (দ্বিতীয় ভাষা হিসেবে)</td></tr>
+</table>
+
+<div class="box box-amber">
+  <h3>কোন পোস্ট Boost করবেন?</h3>
+  <p style="margin-top:5px;"><strong>নিয়ম:</strong> যে পোস্টে সবচেয়ে বেশি লাইক/কমেন্ট/শেয়ার হয়েছে সেটা Boost করুন। দুর্বল পোস্ট Boost করলে টাকা নষ্ট হয়।<br>
+  <strong>শুক্রবারের জুমার ভিডিও</strong> এবং <strong>হাদিস/আয়াতের গ্রাফিক পোস্ট</strong> সবচেয়ে বেশি শেয়ার হয় — এগুলোই Boost করুন।</p>
+</div>
+
+<br>
+<h3 style="margin-bottom:8px;">প্রতিটি পোস্টে ব্যবহার করুন (Call-to-Action)</h3>
+<table class="amber-stripe">
+  <tr><th class="amber" style="width:25%">CTA ধরন</th><th class="amber">টেক্সট</th></tr>
+  <tr><td class="label-col amber">শেয়ার CTA</td><td>"এই বয়ানটি আপনার বন্ধু ও পরিবারকে শেয়ার করুন — সওয়াবের অংশীদার হন।"</td></tr>
+  <tr><td class="label-col amber">ফলো CTA</td><td>"প্রতিদিনের ইসলামিক কন্টেন্ট পেতে পেজটি Follow করুন ও নোটিফিকেশন চালু রাখুন।"</td></tr>
+  <tr><td class="label-col amber">এনগেজমেন্ট</td><td>"কমেন্টে আমিন লিখুন যদি এই বয়ান আপনার উপকারে আসে।"</td></tr>
+  <tr><td class="label-col amber">ক্রস-প্ল্যাটফর্ম</td><td>"পূর্ণ বয়ান দেখতে YouTube চ্যানেল সাবস্ক্রাইব করুন — লিঙ্ক Bio তে।"</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE BREAK — SALES PLAN -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<hr class="section-rule coral">
+<h2 class="coral">৫. সেলস প্ল্যান (Sales Plan)</h2>
+<p style="margin-bottom:10px;">ধর্মীয় পেজ থেকে হালাল উপায়ে আয় করার পরিকল্পনা</p>
+
+<div class="box box-coral">
+  <h3>অনলাইন কোর্স / দর্স প্রোগ্রাম</h3>
+  <p style="margin-top:4px;">ইসলামিক শিক্ষা, তাজবিদ শেখার কোর্স অনলাইনে বিক্রি করুন। Facebook পেজ থেকে রেজিস্ট্রেশন লিঙ্ক শেয়ার করুন।<br>
+  <strong>আনুমানিক আয়: প্রতি কোর্স ৳৫০০–৳২,০০০</strong></p>
+</div>
+
+<div class="box box-amber">
+  <h3>বই ও ইসলামিক সামগ্রী বিক্রয়</h3>
+  <p style="margin-top:4px;">ইসলামিক বই, তসবিহ, আতর ইত্যাদি Facebook Shop-এ যোগ করুন। পোস্টে পণ্যের ট্যাগ করুন।<br>
+  <strong>আনুমানিক আয়: মাসে ৳৫,০০০–৳২০,০০০</strong></p>
+</div>
+
+<div class="box box-teal">
+  <h3>ডোনেশন / সাদাকাহ ফান্ড</h3>
+  <p style="margin-top:4px;">মাদ্রাসা বা দাতব্য কাজের জন্য ডোনেশন সংগ্রহ করুন। bKash/Nagad নম্বর পিন পোস্টে রাখুন।<br>
+  <strong>আনুমানিক আয়: মাসে ৳১০,০০০–৳৫০,০০০+</strong></p>
+</div>
+
+<div class="box box-purple">
+  <h3>স্পনসর ও পার্টনারশিপ</h3>
+  <p style="margin-top:4px;">ইসলামিক পণ্য/সেবা ব্র্যান্ডের সাথে স্পনসরড পোস্ট করুন (হালাল ফুড, ট্রাভেল)।<br>
+  <strong>আনুমানিক আয়: প্রতি পোস্ট ৳৫,০০০–৳৩০,০০০</strong></p>
+</div>
+
+<div class="box box-blue">
+  <h3>ইভেন্ট টিকেট বিক্রয়</h3>
+  <p style="margin-top:4px;">মাহফিল, ওয়াজ মাহফিল বা অনলাইন লেকচারের টিকেট Facebook Events-এ বিক্রি করুন।<br>
+  <strong>আনুমানিক আয়: প্রতি ইভেন্ট ৳২০,০০০–৳১,০০,০০০+</strong></p>
+</div>
+
+<br>
+<h3 style="margin-bottom:8px;">সেলস ফানেল — কিভাবে ফলোয়ার থেকে ক্রেতা তৈরি হয়</h3>
+<table class="coral-stripe">
+  <tr>
+    <th class="coral" style="width:20%">ধাপ</th>
+    <th class="coral" style="width:40%">কাজ</th>
+    <th class="coral">লক্ষ্য</th>
+  </tr>
+  <tr><td class="center label-col coral">সচেতনতা</td><td>ফ্রি ভিডিও বয়ান ও হাদিস শেয়ার</td><td>নতুন দর্শক আকর্ষণ</td></tr>
+  <tr><td class="center label-col coral">আগ্রহ</td><td>লাইভ দর্স ও প্রশ্নোত্তর সেশন</td><td>বিশ্বাস ও সম্পর্ক গড়া</td></tr>
+  <tr><td class="center label-col coral">বিবেচনা</td><td>কোর্স/ইভেন্টের বিস্তারিত পোস্ট</td><td>ক্রয়ের আগ্রহ তৈরি</td></tr>
+  <tr><td class="center label-col coral">ক্রয়</td><td>সহজ পেমেন্ট লিঙ্ক ও বুকিং ফর্ম</td><td>রাজস্ব আদায়</td></tr>
+  <tr><td class="center label-col coral">বিশ্বস্ততা</td><td>নিয়মিত কন্টেন্ট ও ফলো-আপ</td><td>দীর্ঘমেয়াদি সম্পর্ক</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PAGE BREAK — NEW PAGE STRATEGY -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+
+<hr class="section-rule blue">
+<h2 class="blue">৬. নতুন পেজ স্ট্র্যাটেজি (New Page Strategy)</h2>
+<p style="margin-bottom:10px;">যদি নতুন পেজ খোলেন — প্রথম ৩০ দিনের রোডম্যাপ</p>
+
+<div class="phase-box" style="background:#E6F1FB;">
+  <h3 style="color:#185FA5;">সপ্তাহ ১–২: ভিত্তি গড়া</h3>
+  <ul style="margin-top:6px;">
+    <li>পেজের নাম, ক্যাটাগরি ও বিবরণ সঠিকভাবে পূর্ণ করুন</li>
+    <li>প্রোফাইল ও কভার ফটো পেশাদারভাবে ডিজাইন করুন</li>
+    <li>About সেকশনে সব যোগাযোগ তথ্য দিন</li>
+    <li>প্রথম ১০টি পোস্ট আগেই তৈরি করে রাখুন (Canva ব্যবহার করুন)</li>
+    <li>বন্ধু ও পরিচিতদের পেজ Like করতে বলুন — প্রথম ১০০ লাইক জরুরি</li>
+  </ul>
+</div>
+
+<div class="phase-box" style="background:#E1F5EE;">
+  <h3 style="color:#0F6E56;">সপ্তাহ ৩–৪: কন্টেন্ট শুরু</h3>
+  <ul style="margin-top:6px;">
+    <li>প্রতিদিন অন্তত একটি পোস্ট দিন</li>
+    <li>পুরনো বয়ান বা লেকচার থেকে শর্ট ক্লিপ বানিয়ে দিন</li>
+    <li>প্রথম Facebook Live করুন — যত কম দর্শক হোক</li>
+    <li>WhatsApp গ্রুপে পেজ শেয়ার করুন</li>
+    <li>৳৫০০–৳১,০০০ দিয়ে প্রথম Boost ক্যাম্পেইন চালান</li>
+  </ul>
+</div>
+
+<div class="phase-box" style="background:#EEEDFE;">
+  <h3 style="color:#534AB7;">মাস ২: ত্বরান্বিত বৃদ্ধি</h3>
+  <ul style="margin-top:6px;">
+    <li>Page Likes ক্যাম্পেইন শুরু করুন (৳১,২৫০/সপ্তাহ)</li>
+    <li>Video Views ক্যাম্পেইন দিয়ে ভিডিও প্রমোট করুন</li>
+    <li>Lookalike অডিয়েন্স তৈরি করুন বিদ্যমান ফলোয়ারদের থেকে</li>
+    <li>Insights দেখে কোন পোস্ট বেশি কাজ করছে সেটা বুঝুন</li>
+    <li>মাস শেষে ১,০০০+ ফলোয়ার লক্ষ্য নির্ধারণ করুন</li>
+  </ul>
+</div>
+
+<br>
+<h3 style="margin-bottom:8px;">নতুন পেজের জন্য অবশ্যই করণীয় চেকলিস্ট</h3>
+<table class="blue-stripe">
+  <tr>
+    <th class="blue" style="width:8%">☐</th>
+    <th class="blue" style="width:65%">কাজ</th>
+    <th class="blue">সময়</th>
+  </tr>
+  <tr><td class="center">☐</td><td>পেজের নাম স্পষ্ট ও সার্চযোগ্য রাখুন</td><td class="center label-col blue">দিন ১</td></tr>
+  <tr><td class="center">☐</td><td>প্রোফাইল পিকচার (৩৬০×৩৬০px)</td><td class="center label-col blue">দিন ১</td></tr>
+  <tr><td class="center">☐</td><td>কভার ফটো (৮২০×৩১২px)</td><td class="center label-col blue">দিন ১</td></tr>
+  <tr><td class="center">☐</td><td>About সেকশন সম্পূর্ণ করুন</td><td class="center label-col blue">দিন ১</td></tr>
+  <tr><td class="center">☐</td><td>পেজের CTA বাটন সেট করুন (WhatsApp/Call)</td><td class="center label-col blue">দিন ২</td></tr>
+  <tr><td class="center">☐</td><td>প্রথম ৫টি পোস্ট পাবলিশ করুন</td><td class="center label-col blue">দিন ৩–৭</td></tr>
+  <tr><td class="center">☐</td><td>Facebook Page Insights চালু করুন</td><td class="center label-col blue">দিন ৭</td></tr>
+  <tr><td class="center">☐</td><td>প্রথম Live সেশন করুন</td><td class="center label-col blue">সপ্তাহ ২</td></tr>
+  <tr><td class="center">☐</td><td>প্রথম Ads ক্যাম্পেইন শুরু করুন</td><td class="center label-col blue">সপ্তাহ ৩</td></tr>
+  <tr><td class="center">☐</td><td>মাসিক পারফরম্যান্স রিভিউ করুন</td><td class="center label-col blue">মাস শেষে</td></tr>
+</table>
+
+<!-- FINAL SUMMARY -->
+<div class="summary-final">
+  <h3>সারসংক্ষেপ: এখনই শুরু করুন এই ৩টি কাজ</h3>
+  <p>
+    ১. প্রতি শুক্রবারের জুমার ভিডিও Boost করুন (৳১৫০–৳২৫০/দিন × ২ দিন)<br>
+    ২. প্রতি সপ্তাহে অন্তত একটি Facebook Live করুন<br>
+    ৩. প্রতিটি পোস্টে CTA রাখুন এবং কমেন্টের রিপ্লাই দিন
+  </p>
+</div>
+
+<p class="footnote">এই পরিকল্পনাটি Maulana Muzaffar Al Qadri পেজের জন্য তৈরি · মে ২০২৬ · Facebook নীতিমালা পরিবর্তন হলে কৌশল আপডেট করুন</p>
+
+</body>
+</html>
